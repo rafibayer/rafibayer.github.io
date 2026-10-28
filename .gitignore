@@ -20,6 +20,3 @@ Gemfile.lock
 .Trashes
 ehthumbs.db
 Thumbs.db
-
-# Temporary provider responses used during local pricing QA
-.ai-pricing-tmp/
