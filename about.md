@@ -12,6 +12,3 @@ This site is my personal blog, I mostly cover side projects or write about topic
 
 ### Github
 [rafibayer](https://github.com/rafibayer)
-
-### Contact me
-[rafibayer7@gmail.com](mailto:rafibayer7+blog@gmail.com)
