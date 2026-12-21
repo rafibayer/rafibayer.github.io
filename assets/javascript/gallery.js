@@ -1,4 +1,14 @@
-const PHOTOS = 21;
+---
+---
+const PHOTOS = [
+  {% for file in site.static_files %}
+    {% assign expected_path = '/images/countdown/' | append: file.name %}
+    {% if file.extname == '.enc' and file.path == expected_path %}
+      {{ file.name | jsonify }},
+    {% endif %}
+  {% endfor %}
+].filter(name => /^[0-9]{2,}\.enc$/.test(name))
+  .sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
 const K = "obscurity";
 
 function hash32(x) {
@@ -24,8 +34,8 @@ function pacificDayNumber() {
   return Number(`${map.year}${map.month}${map.day}`);
 }
 
-function photoIndex() {
-  return hash32(pacificDayNumber()) % PHOTOS;
+function photoFilename() {
+  return PHOTOS[hash32(pacificDayNumber()) % PHOTOS.length];
 }
 
 async function kdf(password) {

@@ -230,21 +230,21 @@ hidden: true
     var dailyPhotoEl = document.querySelector(".daily-photo");
     var dailyPhotoImageEl = dailyPhotoEl.querySelector(".daily-photo__image");
     var dailyPhotoCaptionEl = dailyPhotoEl.querySelector(".daily-photo__caption");
-    var displayedIndex = null;
+    var displayedPhoto = null;
 
     function pad(value) {
       return String(value).padStart(2, "0");
     }
 
     async function updateDailyPhoto() {
-      var photoDay = photoIndex()
-      if (displayedIndex === photoDay) {
+      const photo = photoFilename();
+      if (!photo || displayedPhoto === photo) {
         return;
       }
 
-      displayedIndex = photoDay;
-      const src = "{{ site.baseurl }}/images/countdown/" + pad(photoDay) + ".enc"
-      const k  = await kdf('obscurity')
+      displayedPhoto = photo;
+      const src = "{{ site.baseurl }}/images/countdown/" + photo;
+      const k = await kdf(K);
       const blob = await dec(src, k);
 
       dailyPhotoImageEl.src = URL.createObjectURL(blob);

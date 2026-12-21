@@ -57,3 +57,6 @@ exclude:
   - LICENSE
   - README.md
   - CNAME
+  - images/countdown/_local
+  - script/countdown_photos.py
+  - script/countdown-requirements.txt

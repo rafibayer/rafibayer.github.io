@@ -20,3 +20,7 @@ Gemfile.lock
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Each countdown photo is published as an encrypted file.
+/images/countdown/*
+!/images/countdown/*.enc
